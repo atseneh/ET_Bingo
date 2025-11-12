@@ -1,0 +1,1497 @@
+{
+	"info": {
+		"_postman_id": "5b060c20-c52b-4c7b-97b1-d1301576ef7d",
+		"name": "BINGO-API-SERVER Copy 2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "33959730"
+	},
+	"item": [
+		{
+			"name": "test-1",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/account/api-settings",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"account",
+						"api-settings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "register",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n    \"username\": \"testuser3\",\r\n    \"password\": \"Test3@1234\",\r\n    \"ConfirmPassword\": \"Test3@1234\",\r\n    \"fullName\": \"Test User 3\",\r\n    \"phoneNumber\": \"1234567890\",\r\n    \"address\": \"123 Main St\",\r\n    \"Email\": \"testuser3@gmail.com\",\r\n    \"shopName\": \"Test Shop 3\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/account/register",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"account",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n    \"username\": \"updateduser\",\r\n    \"password\": \"Updateduser@1234\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/account/login",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"account",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "refresh token",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n    \"username\": \"testuser\",\r\n    \"password\": \"Test@1234\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5220/api/account/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5220",
+					"path": [
+						"api",
+						"account",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get profile",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n    \"username\": \"testuser\",\r\n    \"password\": \"Test@1234\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/account/profile",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"account",
+						"profile"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "logout",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/account/logout",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"account",
+						"logout"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "check admin",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/account/is-admin",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"account",
+						"is-admin"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "topup balance",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjQzNjhkYmQyLTg3MjYtNGQ1OC05MThmLWYwZTM4YWY3N2ZiNyIsImlhdCI6MTc1MDkzOTE3MCwibmJmIjoxNzUwOTM5MTcwLCJleHAiOjE3NTA5NDI3NzAsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.O1uWJ_iFmoluxb2yfz2PNw5gKClIr-rr3caV17bCK-0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/balance/topup?userId=75431ca5-4bff-4aa1-99b3-173765524df2&balance=100",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"balance",
+						"topup"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "75431ca5-4bff-4aa1-99b3-173765524df2"
+						},
+						{
+							"key": "balance",
+							"value": "100"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get all topup balance",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "http://blackbingo-001-site1.jtempurl.com",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/balance/75431ca5-4bff-4aa1-99b3-173765524df2/balance",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"balance",
+						"75431ca5-4bff-4aa1-99b3-173765524df2",
+						"balance"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "check eligibility",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/balance/75431ca5-4bff-4aa1-99b3-173765524df2/eligibility",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"balance",
+						"75431ca5-4bff-4aa1-99b3-173765524df2",
+						"eligibility"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "calculate current balance",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/balance/75431ca5-4bff-4aa1-99b3-173765524df2/calculate-balance",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"balance",
+						"75431ca5-4bff-4aa1-99b3-173765524df2",
+						"calculate-balance"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "calculate commission and winning amount",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/balance/calculate/calculate-commission?selectedCartelas=5&bettingAmount=5",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"balance",
+						"calculate",
+						"calculate-commission"
+					],
+					"query": [
+						{
+							"key": "selectedCartelas",
+							"value": "5"
+						},
+						{
+							"key": "bettingAmount",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update end game",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/balance/save/end?id=1&winningCartela=2&onCall=3",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"balance",
+						"save",
+						"end"
+					],
+					"query": [
+						{
+							"key": "id",
+							"value": "1"
+						},
+						{
+							"key": "winningCartela",
+							"value": "2"
+						},
+						{
+							"key": "onCall",
+							"value": "3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "check balance",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/balance/balance/check-balance?bettingAmount=10&selectedCartelas=5",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"balance",
+						"balance",
+						"check-balance"
+					],
+					"query": [
+						{
+							"key": "bettingAmount",
+							"value": "10"
+						},
+						{
+							"key": "selectedCartelas",
+							"value": "5"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get latest topup details",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/balance/index",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"balance",
+						"index"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get api settings/commisions",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/api-settings",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"api-settings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get dashboard details",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/index",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"index"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get sales data as user",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/sales?userId=75431ca5-4bff-4aa1-99b3-173765524df2&date=2025-06-26&filterType=topup",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"sales"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "75431ca5-4bff-4aa1-99b3-173765524df2"
+						},
+						{
+							"key": "date",
+							"value": "2025-06-26"
+						},
+						{
+							"key": "filterType",
+							"value": "topup"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get sales data as admin",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/sales?userId=75431ca5-4bff-4aa1-99b3-173765524df2&date=2025-06-26&filterType=topup",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"sales"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "75431ca5-4bff-4aa1-99b3-173765524df2"
+						},
+						{
+							"key": "date",
+							"value": "2025-06-26"
+						},
+						{
+							"key": "filterType",
+							"value": "topup"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get sales data details as admin",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/sales?userId=75431ca5-4bff-4aa1-99b3-173765524df2&date=2025-06-26",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"sales"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "75431ca5-4bff-4aa1-99b3-173765524df2"
+						},
+						{
+							"key": "date",
+							"value": "2025-06-26"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get sales report",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/sales-report?startDate=2025-06-24&endDate=2025-06-26",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"sales-report"
+					],
+					"query": [
+						{
+							"key": "startDate",
+							"value": "2025-06-24"
+						},
+						{
+							"key": "endDate",
+							"value": "2025-06-26"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get admin sales report",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/admin-sales-report?startDate=2025-06-24&endDate=2025-06-26&username=testuser3",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"admin-sales-report"
+					],
+					"query": [
+						{
+							"key": "startDate",
+							"value": "2025-06-24"
+						},
+						{
+							"key": "endDate",
+							"value": "2025-06-26"
+						},
+						{
+							"key": "username",
+							"value": "testuser3"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get non-admin users",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/users",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "active/inactive user",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjQzNjhkYmQyLTg3MjYtNGQ1OC05MThmLWYwZTM4YWY3N2ZiNyIsImlhdCI6MTc1MDkzOTE3MCwibmJmIjoxNzUwOTM5MTcwLCJleHAiOjE3NTA5NDI3NzAsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.O1uWJ_iFmoluxb2yfz2PNw5gKClIr-rr3caV17bCK-0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/ToggleUserStatus/75431ca5-4bff-4aa1-99b3-173765524df2",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"ToggleUserStatus",
+						"75431ca5-4bff-4aa1-99b3-173765524df2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add user from endpoint",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n    \"userName\": \"newuser\",\r\n    \"fullName\": \"New User\",\r\n    \"phoneNumber\": \"1234567890\",\r\n    \"address\": \"123 Main St\",\r\n    \"shopName\": \"New Shop\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/add-user",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"add-user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get user details for edit",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/edit-user?userId=75431ca5-4bff-4aa1-99b3-173765524df2",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"edit-user"
+					],
+					"query": [
+						{
+							"key": "userId",
+							"value": "75431ca5-4bff-4aa1-99b3-173765524df2"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "edit user details",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n    \"id\": \"75431ca5-4bff-4aa1-99b3-173765524df2\",\r\n    \"userName\": \"updateduser\",\r\n    \"fullName\": \"Updated User\",\r\n    \"phoneNumber\": \"1234567890\",\r\n    \"shopName\": \"Updated Shop\",\r\n    \"isActive\": true\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/edit-user",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"edit-user"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update-user-password",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n    \"UserId\": \"75431ca5-4bff-4aa1-99b3-173765524df2\",\r\n    \"NewPassword\": \"Updateduser@1234\"\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/update-user-password",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"update-user-password"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get winning pattern settings",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/check/winning-pattern",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"check",
+						"winning-pattern"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get firework settings",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/check/firework",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"check",
+						"firework"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get voice speed",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/set/voice-speed",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"set",
+						"voice-speed"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get user settings",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/settings",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"settings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update user settings",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n    \"soundSpeed\": 1,\r\n    \"voiceType\": \"male\",\r\n    \"checkRows\": true,\r\n    \"checkColumns\": true,\r\n    \"checkDiagonals\": false,\r\n    \"checkCorners\": false,\r\n    \"checkMiddle\": false,\r\n    \"firework\": true\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/settings",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"settings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "save sound and color",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/save-settings?soundPreference=male&colorPreference=blue",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"save-settings"
+					],
+					"query": [
+						{
+							"key": "soundPreference",
+							"value": "male"
+						},
+						{
+							"key": "colorPreference",
+							"value": "blue"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get voice type",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/male-or-female",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"male-or-female"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get audio files",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/dashboard/audio-files?soundPreference=male&colorPreference=blue",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"dashboard",
+						"audio-files"
+					],
+					"query": [
+						{
+							"key": "soundPreference",
+							"value": "male"
+						},
+						{
+							"key": "colorPreference",
+							"value": "blue"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get api settings/commisions",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/usercommissions/api-settings",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"usercommissions",
+						"api-settings"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get commissions for a user",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/usercommissions/edit/75431ca5-4bff-4aa1-99b3-173765524df2",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"usercommissions",
+						"edit",
+						"75431ca5-4bff-4aa1-99b3-173765524df2"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "save commissions for a user",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InRlc3R1c2VyMyIsImVtYWlsIjoidGVzdHVzZXIzQGdtYWlsLmNvbSIsImp0aSI6IjE4ZWJjNGE0LWQ0MzAtNGY1OC1hMTAyLWUwMjcxMTgyODY2NCIsImlhdCI6MTc1MDkzOTQ3NywibmJmIjoxNzUwOTM5NDc3LCJleHAiOjE3NTA5NDMwNzcsImlzcyI6Imh0dHBzOi8vbG9jYWxob3N0OjUwMDAiLCJhdWQiOiJodHRwczovL2xvY2FsaG9zdDozMDAwIn0.cWnnO6E21eNDV2wcCWe6pIrNXoUqrWr-rFaUIziFk_8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "  {\r\n    \"userId\": \"75431ca5-4bff-4aa1-99b3-173765524df2\",\r\n    \"ranges\": [\r\n      {\r\n                \"minCount\": 3,\r\n                \"maxCount\": 5,\r\n                \"multiplier\": 0.10\r\n            },\r\n            {\r\n                \"minCount\": 6,\r\n                \"maxCount\": 10,\r\n                \"multiplier\": 0.20\r\n            },\r\n            {\r\n                \"minCount\": 11,\r\n                \"maxCount\": 20,\r\n                \"multiplier\": 0.30\r\n            },\r\n            {\r\n                \"minCount\": 21,\r\n                \"maxCount\": 30,\r\n                \"multiplier\": 0.40\r\n            },\r\n            {\r\n                \"minCount\": 31,\r\n                \"maxCount\": 40,\r\n                \"multiplier\": 0.40\r\n            },\r\n            {\r\n                \"minCount\": 41,\r\n                \"maxCount\": 50,\r\n                \"multiplier\": 0.50\r\n            },\r\n            {\r\n                \"minCount\": 51,\r\n                \"maxCount\": 60,\r\n                \"multiplier\": 0.50\r\n            },\r\n            {\r\n                \"minCount\": 61,\r\n                \"maxCount\": 150,\r\n                \"multiplier\": 0.60\r\n            }\r\n    ]\r\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/usercommissions/save",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"usercommissions",
+						"save"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get game data",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1laWQiOiI3NTQzMWNhNS00YmZmLTRhYTEtOTliMy0xNzM3NjU1MjRkZjIiLCJ1bmlxdWVfbmFtZSI6InVwZGF0ZWR1c2VyIiwiZW1haWwiOiJ0ZXN0dXNlcjNAZ21haWwuY29tIiwianRpIjoiMjAyMWZiM2UtYjk0Zi00N2ZjLWEwNzctMDNlODU2OTg3ZGNkIiwiaWF0IjoxNzUwOTQzNTc4LCJuYmYiOjE3NTA5NDM1NzgsImV4cCI6MTc1MDk0NzE3OCwiaXNzIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NTAwMCIsImF1ZCI6Imh0dHBzOi8vbG9jYWxob3N0OjMwMDAifQ.ieV9gxA6AFhaCkUMlE6H_dPALLrvrvia8Ime1MpQ5b8",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/bingo/play",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"bingo",
+						"play"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "welcome message",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://blackbingo-001-site1.jtempurl.com/api/welcome",
+					"protocol": "http",
+					"host": [
+						"blackbingo-001-site1",
+						"jtempurl",
+						"com"
+					],
+					"path": [
+						"api",
+						"welcome"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

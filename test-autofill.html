@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autofill Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #d9534f;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+
+        /* Autofill detection animations */
+        @keyframes onAutoFillStart {
+            from {/**/}
+            to {/**/}
+        }
+
+        @keyframes onAutoFillCancel {
+            from {/**/}
+            to {/**/}
+        }
+
+        input:-webkit-autofill {
+            animation-name: onAutoFillStart;
+        }
+
+        input:not(:-webkit-autofill) {
+            animation-name: onAutoFillCancel;
+        }
+    </style>
+</head>
+<body>
+    <h1>Autofill Detection Test</h1>
+    <p>This page tests the autofill detection logic. Try using Google Password Manager to fill the form.</p>
+    
+    <form id="testForm">
+        <div class="form-group">
+            <label for="username">Username:</label>
+            <input 
+                type="text" 
+                id="username" 
+                name="username" 
+                autocomplete="username"
+                placeholder="Enter username"
+            >
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                autocomplete="current-password"
+                placeholder="Enter password"
+            >
+        </div>
+        
+        <button type="submit">Test Login</button>
+    </form>
+    
+    <div class="status" id="status">
+        <strong>Status:</strong> <span id="statusText">Waiting for autofill...</span>
+    </div>
+    
+    <div class="status" id="values">
+        <strong>Current Values:</strong><br>
+        Username: <span id="usernameValue">(empty)</span><br>
+        Password: <span id="passwordValue">(empty)</span>
+    </div>
+
+    <script>
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const statusText = document.getElementById('statusText');
+        const usernameValue = document.getElementById('usernameValue');
+        const passwordValue = document.getElementById('passwordValue');
+        
+        let autofillDetected = false;
+        
+        // Function to sync and display values
+        const syncValues = () => {
+            usernameValue.textContent = usernameInput.value || '(empty)';
+            passwordValue.textContent = passwordInput.value ? '***' : '(empty)';
+        };
+        
+        // Function to detect autofill
+        const checkForAutofill = () => {
+            setTimeout(() => {
+                if (usernameInput.value && passwordInput.value && !autofillDetected) {
+                    autofillDetected = true;
+                    statusText.textContent = '✅ Autofill detected! Form filled but not submitted.';
+                    statusText.style.color = 'green';
+                    syncValues();
+                }
+            }, 100);
+        };
+        
+        // Listen for animation events (Chrome autofill)
+        document.addEventListener('animationstart', (e) => {
+            if (e.animationName === 'onAutoFillStart') {
+                statusText.textContent = '🔄 Autofill animation detected...';
+                checkForAutofill();
+            }
+        });
+        
+        // Listen for input events
+        const handleInput = () => {
+            if (!autofillDetected) {
+                statusText.textContent = '📝 Input detected...';
+            }
+            syncValues();
+        };
+        
+        // Listen for focus events
+        const handleFocus = () => {
+            setTimeout(checkForAutofill, 150);
+        };
+        
+        // MutationObserver for style changes
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
+                    const target = mutation.target;
+                    if (target.matches && target.matches(':-webkit-autofill')) {
+                        statusText.textContent = '🎨 Autofill style detected...';
+                        checkForAutofill();
+                    }
+                }
+            });
+        });
+        
+        // Set up event listeners
+        usernameInput.addEventListener('input', handleInput);
+        passwordInput.addEventListener('input', handleInput);
+        usernameInput.addEventListener('focus', handleFocus);
+        passwordInput.addEventListener('focus', handleFocus);
+        
+        // Observe for style changes
+        observer.observe(usernameInput, { attributes: true, attributeFilter: ['style'] });
+        observer.observe(passwordInput, { attributes: true, attributeFilter: ['style'] });
+        
+        // Initial check
+        setTimeout(checkForAutofill, 200);
+        
+        // Form submission
+        document.getElementById('testForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            statusText.textContent = '🚀 Form submitted manually!';
+            statusText.style.color = 'blue';
+        });
+        
+        // Initial sync
+        syncValues();
+    </script>
+</body>
+</html>
