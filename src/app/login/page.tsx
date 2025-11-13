@@ -21,7 +21,11 @@ const LoginForm = React.memo(function LoginForm({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 md:gap-5">
+    <form
+      onSubmit={handleSubmit}
+      className="flex flex-col gap-4 md:gap-5"
+      autoComplete="on"
+    >
       <input
         type="text"
         name="username"
@@ -46,7 +50,9 @@ const LoginForm = React.memo(function LoginForm({
         <button
           type="submit"
           disabled={loading}
-          className="bg-[#d9534f] hover:bg-[#c9302c] disabled:bg-gray-400 text-white font-medium py-2 px-6 md:px-8 rounded-sm text-xs md:text-sm transition-transform w-fit"
+          className={`bg-[#d9534f] hover:bg-[#c9302c] disabled:bg-gray-400 text-white font-medium py-2 px-6 md:px-8 rounded-sm text-xs md:text-sm transition-all duration-200 w-fit ${
+            loading ? "scale-95 opacity-70" : ""
+          }`}
         >
           {loading ? "Logging in..." : "Log in"}
         </button>
@@ -81,57 +87,73 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [lastSubmitAt, setLastSubmitAt] = useState(0);
 
-  const handleSubmit = useCallback(
-    async (username: string, password: string) => {
-      if (loading) return;
+ const handleSubmit = useCallback(
+  async (username: string, password: string) => {
+    if (loading) return;
 
-      const now = Date.now();
-      if (now - lastSubmitAt < 500) return;
-      setLastSubmitAt(now);
+    setLoading(true);
+    setError("");
 
-      setLoading(true);
-      setError("");
+    const startTime = performance.now();
+    console.log(`[NextAuth] 🕒 Login started at ${new Date().toLocaleTimeString()}`);
 
-      try {
-        // Step 1 — authenticate (this ensures cookie/session created)
-        const res = await signIn("credentials", {
-          redirect: false,
-          username,
-          password,
-          callbackUrl: "/dashboard",
-        });
+    // ⏳ Step 1 — optimistic visual feedback
+    // This gives instant UI response
+    const optimisticRedirect = setTimeout(() => {
+      router.replace("/dashboard?auth=pending");
+    }, 350);
 
-        // Step 2 — handle success/failure instantly
-        if (res?.ok) {
-          // ✅ Credentials verified — fast redirect now
+    try {
+      // 🔐 Step 2 — perform the actual login
+      const res = await signIn("credentials", {
+        redirect: false,
+        username,
+        password,
+        callbackUrl: "/dashboard",
+      });
+
+      const endTime = performance.now();
+      console.log(`[NextAuth] ⏱️ Login API completed in ${(endTime - startTime).toFixed(2)} ms`);
+
+      if (res?.ok) {
+        clearTimeout(optimisticRedirect);
+
+        // ✅ Only redirect once login truly succeeded
+        console.log(`[NextAuth] ✅ Login successful for user: ${username}`);
+
+        // Smooth UI feedback before final redirect
+        setTimeout(() => {
           router.replace("/dashboard");
-        } else {
-          setLoading(false);
-          if (res?.error?.includes("balance") || res?.error?.includes("deactivated")) {
-            setError(res.error);
-          } else if (res?.error === "CredentialsSignin") {
-            setError("Sorry, username/password incorrect. Contact system administrator.");
-          } else {
-            setError(res?.error || "Invalid credentials. Please try again.");
-          }
-        }
-      } catch (err: any) {
+        }, 200);
+      } else {
+        clearTimeout(optimisticRedirect);
         setLoading(false);
-        if (err?.message?.includes("balance") || err?.message?.includes("deactivated")) {
-          setError(err.message);
+
+        console.warn(`[NextAuth] ❌ Login failed for ${username}. Error:`, res?.error);
+
+        if (res?.error?.includes("balance") || res?.error?.includes("deactivated")) {
+          setError(res.error);
+        } else if (res?.error === "CredentialsSignin") {
+          setError("Sorry, username/password incorrect. Contact system administrator.");
         } else {
-          setError("Network error or timeout. Please try again.");
+          setError(res?.error || "Login failed. Please try again.");
         }
       }
-    },
-    [loading, router, lastSubmitAt]
-  );
+    } catch (err: any) {
+      clearTimeout(optimisticRedirect);
+      setLoading(false);
+      console.error(`[NextAuth] ❗ Network or unexpected error:`, err);
+      setError("Network error or timeout. Please try again.");
+    }
+  },
+  [loading, router]
+);
 
   return (
     <main className="min-h-screen bg-[#f1f2f7] pt-8 md:pt-32 flex flex-col">
       {error && <ErrorBanner error={error} onClose={() => setError("")} />}
 
-      <div className="w-full max-w-7xl bg-[#f9f9f9] pb-6 pr-5 overflow-hidden">
+      <div className="w-full max-w-7xl bg-[#f9f9f9] pb-6 pr-5 overflow-hidden mx-auto">
         <div className="bg-white flex flex-col md:flex-row items-center md:items-start shadow-sm p-4 md:p-0">
           <div className="logo flex justify-center items-center w-full md:w-auto mb-6 md:mb-0">
             <Image
@@ -143,12 +165,13 @@ export default function LoginPage() {
               priority
             />
           </div>
+
           <div className="flex-1 w-full md:w-auto pt-0 md:pt-6 px-4 md:px-0">
             <h2 className="text-[20px] md:text-[24px] font-[600] text-black/85 mb-3 md:mb-5">
               BLACK BINGO
             </h2>
             <p className="text-[13px] md:text-[14px] text-black/65 max-w-[200px] mb-4 md:mb-0">
-              Welcome back! Log in to your account to do today&apos;s activities:
+              Welcome back! Log in to your account to start today&apos;s activities:
             </p>
             <LoginForm onSubmit={handleSubmit} loading={loading} />
           </div>
