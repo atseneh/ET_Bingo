@@ -57,7 +57,46 @@ export const BalanceService = {
       return { balance: 0 };
     }
   },
+async batchGetBalance(
+  token: string,
+  userIds: string[]
+): Promise<{ userId: string; balance: number }[]> {
+  try {
+    return await apiClient.authenticatedRequest(
+      '/balance/batch/balance',
+      token,
+      {
+        method: 'POST',
+        params: { userIds: userIds.join(",") } // ✔ send as CSV
+      }
+    );
+  } catch (e) {
+    console.error("batchGetBalance error:", e);
+    return [];
+  }
+}
 
+,
+async batchGetCalculatedBalance(
+  token: string,
+  userIds: string[]
+): Promise<{ userId: string; calculatedBalance: number }[]> {
+  try {
+    return await apiClient.authenticatedRequest(
+      '/balance/batch/calculate-balance',
+      token,
+      {
+        method: 'POST',
+        params: { userIds: userIds.join(",") } // ✔ same
+      }
+    );
+  } catch (e) {
+    console.error("batchGetCalculatedBalance error:", e);
+    return [];
+  }
+}
+
+,
   async checkEligibility(token: string, userId: string): Promise<{ eligible: boolean }> {
     try {
       const response = await apiClient.authenticatedRequest<any>(`/balance/${userId}/eligibility`, token);
